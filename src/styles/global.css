@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+/* Palette: Oro viejo y ciruela (paleta/portafolio_paletas_detalle.pdf, 06).
+   Old gold on sepia; plum as the split complement, used only in small doses. */
+@theme {
+  --color-canvas: #14100C;
+  --color-surface: #1D1813;
+  --color-line: #2F2820;
+  --color-line-strong: #4A4034;
+  --color-faint: #857B6D;
+  --color-muted: #A39A8C;
+  --color-ink-soft: #D6CEC1;
+  --color-ink: #EFE9DF;
+  --color-gold: #BE8F4A;
+  --color-gold-light: #D2AC6E;
+  --color-plum: #A0708F;
+}
+
+::selection {
+  background: rgb(160 112 143 / 0.35);
+  color: var(--color-ink);
+}

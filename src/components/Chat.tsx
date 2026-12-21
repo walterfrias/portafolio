@@ -93,7 +93,7 @@ export default function Chat() {
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-controls="portfolio-chat"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-amber-300/40 bg-slate-900 px-5 py-3 text-xs font-semibold uppercase tracking-widest text-amber-300 shadow-lg shadow-black/40 transition-colors duration-200 hover:border-amber-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-gold/40 bg-surface px-5 py-3 text-xs font-semibold uppercase tracking-widest text-gold shadow-lg shadow-black/40 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         {open ? (
           'Close'
@@ -113,17 +113,17 @@ export default function Chat() {
           role="dialog"
           aria-label="Chat about Walter"
           onKeyDown={(e) => e.key === 'Escape' && close()}
-          className="fixed bottom-20 right-5 z-50 flex h-[min(32rem,calc(100dvh-7rem))] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-950 shadow-2xl shadow-black/60"
+          className="fixed bottom-20 right-5 z-50 flex h-[min(32rem,calc(100dvh-7rem))] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-line-strong bg-canvas shadow-2xl shadow-black/60"
         >
-          <div className="border-b border-slate-800 px-4 py-3">
-            <p className="text-sm font-semibold text-white">Ask about Walter</p>
-            <p className="text-xs text-slate-400">AI assistant · answers may contain mistakes</p>
+          <div className="border-b border-line px-4 py-3">
+            <p className="text-sm font-semibold text-ink">Ask about Walter</p>
+            <p className="text-xs text-muted">AI assistant · answers may contain mistakes</p>
           </div>
 
           <div ref={listRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {messages.length === 0 && (
               <div className="flex flex-col gap-2">
-                <p className="mb-1 text-sm text-slate-300">
+                <p className="mb-1 text-sm text-ink-soft">
                   Hi! Ask me about Walter's projects, skills or availability.
                 </p>
                 {SUGGESTIONS.map((s) => (
@@ -131,7 +131,7 @@ export default function Chat() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="w-fit rounded-full border border-teal-500/40 px-3 py-1.5 text-left text-xs text-teal-400 transition-colors duration-200 hover:border-teal-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    className="w-fit rounded-full border border-plum/40 px-3 py-1.5 text-left text-xs text-plum transition-colors duration-200 hover:border-plum hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     {s}
                   </button>
@@ -143,10 +143,10 @@ export default function Chat() {
               <div
                 key={i}
                 className={`max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3 py-2 text-sm leading-relaxed ${
-                  m.role === 'user' ? 'ml-auto bg-amber-300/10 text-white' : 'bg-slate-800/60 text-slate-200'
+                  m.role === 'user' ? 'ml-auto bg-gold/10 text-ink' : 'bg-line/60 text-ink-soft'
                 }`}
               >
-                {m.content || <span className="text-slate-400">Thinking…</span>}
+                {m.content || <span className="text-muted">Thinking…</span>}
               </div>
             ))}
           </div>
@@ -156,7 +156,7 @@ export default function Chat() {
               e.preventDefault();
               send(input);
             }}
-            className="flex items-end gap-2 border-t border-slate-800 p-3"
+            className="flex items-end gap-2 border-t border-line p-3"
           >
             <label htmlFor="chat-input" className="sr-only">
               Your question
@@ -175,13 +175,13 @@ export default function Chat() {
                 }
               }}
               placeholder="Type a question…"
-              className="max-h-28 flex-1 resize-none rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-amber-300/60 focus:outline-none"
+              className="max-h-28 flex-1 resize-none rounded-lg border border-line-strong bg-surface px-3 py-2 text-base sm:text-sm text-ink placeholder:text-faint focus:border-gold/60 focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-300 text-slate-950 transition-opacity duration-200 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:opacity-40"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-canvas transition-opacity duration-200 hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-40"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13" />
