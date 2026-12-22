@@ -2,7 +2,7 @@ import swapImg from '../assets/swap.png';
 import daoImg from '../assets/dao.png';
 import cooperadoraImg from '../assets/cooperadora.png';
 import gestorImg from '../assets/gestor.png';
-import comandaImg from '../assets/comanda.png';
+import comandaImg from '../assets/comanda-oscuro.png';
 import botsImg from '../assets/bots.jpg';
 import pacienteZeroImg from '../assets/paciente-zero.png';
 import miCiudadImg from '../assets/mi-ciudad.png';
@@ -20,11 +20,6 @@ export const projects = [
     links: [{ label: "Live demo", url: "https://demo.comanda.com.ar" }],
     badge: "In production",
     image: comandaImg,
-    objectPosition: "object-left-top",
-    fitDesktop: "contain",
-    // No light fitBg: the letterbox sits behind the text panel and showed as a white block on hover.
-    // Long description: taller card so the screenshot still shows above the text.
-    cardHeight: "md:min-h-[48rem] lg:min-h-[42rem]",
   },
   {
     name: "Mi Ciudad — Tourist Guide App for Android",
@@ -36,10 +31,6 @@ export const projects = [
     badge: "Fully deployed",
     // Map, event with the real push banner on top, visit form.
     image: miCiudadImg,
-    objectPosition: "object-top",
-    // Wide 3-phone shot: show it whole on desktop instead of cropping the sides.
-    fitDesktop: "contain",
-    cardHeight: "md:min-h-[34rem] xl:min-h-[30rem]",
   },
   {
     name: "Automated Trading Bots — Hyperliquid",
@@ -50,10 +41,6 @@ export const projects = [
     links: [],
     badge: "In production",
     image: botsImg,
-    // Top-aligned so the text panel covers as little of the chats as possible.
-    objectPosition: "object-top",
-    fitDesktop: "contain",
-    cardHeight: "md:min-h-[34rem] xl:min-h-[30rem]",
   },
   {
     name: "CooperaApp — Multi-tenant Platform for School Cooperatives",
@@ -64,11 +51,6 @@ export const projects = [
     links: [],
     badge: "Web2 + Web3",
     image: cooperadoraImg,
-    objectPosition: "object-top",
-    fitDesktop: "contain",
-    // Matches the screenshot's page background so the letterbox blends in.
-    fitBg: "md:bg-[#101828]",
-    cardHeight: "md:min-h-[34rem] xl:min-h-[30rem]",
   },
   {
     name: "Paciente Zero — 2D Platformer",
@@ -83,7 +65,6 @@ export const projects = [
     ],
     badge: ["Solo project", "Playable in browser"],
     image: pacienteZeroImg,
-    objectPosition: "object-top",
     secondary: true,
   },
   {
@@ -95,7 +76,6 @@ export const projects = [
     links: [{ label: "Devpost", url: "https://devpost.com/software/buildingdao-democratic-desicion-making" }],
     badge: "🥇 1st place",
     image: daoImg,
-    contain: true,
     secondary: true,
   },
   {
@@ -118,7 +98,6 @@ export const projects = [
     links: [],
     badge: null,
     image: gestorImg,
-    objectPosition: "object-left-top",
     secondary: true,
   },
 ];

@@ -1,22 +1,101 @@
 @import "tailwindcss";
 
-/* Palette: Oro viejo y ciruela (paleta/portafolio_paletas_detalle.pdf, 06).
-   Old gold on sepia; plum as the split complement, used only in small doses. */
+/* Palette: Hammershøi. Near-colourless greys; hierarchy comes from value,
+   not hue. Accent is a blue-grey, secondary a muted violet for skills. */
 @theme {
-  --color-canvas: #14100C;
-  --color-surface: #1D1813;
-  --color-line: #2F2820;
-  --color-line-strong: #4A4034;
-  --color-faint: #857B6D;
-  --color-muted: #A39A8C;
-  --color-ink-soft: #D6CEC1;
-  --color-ink: #EFE9DF;
-  --color-gold: #BE8F4A;
-  --color-gold-light: #D2AC6E;
-  --color-plum: #A0708F;
+  --color-canvas: #E3E5E1;
+  --color-surface: #EEF0EC;
+  --color-line: #CDD2CE;
+  --color-line-strong: #A3ACAA;
+  --color-faint: #5B6564;
+  --color-muted: #505A59;
+  --color-ink-soft: #374142;
+  --color-ink: #20282B;
+  --color-accent: #33505A;
+  --color-accent-light: #4F6E78;
+  --color-secondary: #554A5C;
+
+  /* Newsreader for name and headings, Hanken Grotesk for everything else. */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --field: #AEB8B8;
+  color-scheme: light;
+}
+
+/* Sidebar colour field: same roles, tuned for the darker grey. */
+.field {
+  --color-canvas: var(--field);
+  --color-line-strong: #7C8989;
+  --color-muted: #38444A;
+  --color-ink-soft: #2E393C;
+  --color-ink: #1A2123;
+  --color-accent: #213B45;
+  background-color: var(--field);
+  color: var(--color-ink);
+}
+
+/* On desktop the field bleeds to the left edge of the window.
+   Split = 5/12 of the centred 1280px container. */
+@media (min-width: 1024px) {
+  .field {
+    background-color: transparent;
+  }
+  .field-bleed {
+    background-image: linear-gradient(
+      90deg,
+      var(--field) max(41.6667%, calc(50% - 106.67px)),
+      transparent 0
+    );
+  }
 }
 
 ::selection {
-  background: rgb(160 112 143 / 0.35);
+  background: rgb(51 80 90 / 0.25);
   color: var(--color-ink);
+}
+
+/* Grey chip for floating controls: same tone as the sidebar. */
+.field-chip {
+  --color-accent: #213B45;
+  background-color: var(--field);
+  color: var(--color-ink);
+}
+
+/* Window light: on a light field the halo is white and the text darkens.
+   Runs through the nav links and ends on the chat button. */
+@keyframes window-light {
+  0%, 88%, 100% {
+    color: inherit;
+    text-shadow: none;
+  }
+  42% {
+    color: var(--color-accent);
+    text-shadow: 0 0 5px #fff, 0 0 12px #fff, 0 0 24px rgb(255 255 255 / 0.9), 0 0 44px rgb(255 255 255 / 0.7);
+  }
+  56% {
+    color: var(--color-ink);
+    text-shadow: 0 0 6px #fff, 0 0 14px #fff, 0 0 28px #fff, 0 0 52px rgb(255 255 255 / 0.85);
+  }
+  70% {
+    color: var(--color-accent);
+    text-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 16px rgb(255 255 255 / 0.4);
+  }
+}
+
+.nav-glow {
+  animation: window-light 5s ease-in-out infinite;
+}
+
+:is(a, button):hover .nav-glow {
+  animation-play-state: paused;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glow {
+    animation: none;
+  }
 }

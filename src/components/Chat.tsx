@@ -93,7 +93,7 @@ export default function Chat() {
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-controls="portfolio-chat"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-gold/40 bg-surface px-5 py-3 text-xs font-semibold uppercase tracking-widest text-gold shadow-lg shadow-black/40 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="field-chip fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-accent/40 px-5 py-3 text-xs font-semibold uppercase tracking-widest shadow-lg shadow-black/20 transition-colors duration-200 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         {open ? (
           'Close'
@@ -102,7 +102,7 @@ export default function Chat() {
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            Ask about me
+            <span className="nav-glow" style={{ animationDelay: '2.8s' }}>Ask about me</span>
           </>
         )}
       </button>
@@ -131,7 +131,7 @@ export default function Chat() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="w-fit rounded-full border border-plum/40 px-3 py-1.5 text-left text-xs text-plum transition-colors duration-200 hover:border-plum hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="w-fit rounded-full border border-secondary/40 px-3 py-1.5 text-left text-xs text-secondary transition-colors duration-200 hover:border-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {s}
                   </button>
@@ -143,7 +143,7 @@ export default function Chat() {
               <div
                 key={i}
                 className={`max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3 py-2 text-sm leading-relaxed ${
-                  m.role === 'user' ? 'ml-auto bg-gold/10 text-ink' : 'bg-line/60 text-ink-soft'
+                  m.role === 'user' ? 'ml-auto bg-accent/10 text-ink' : 'bg-line/60 text-ink-soft'
                 }`}
               >
                 {m.content || <span className="text-muted">Thinking…</span>}
@@ -175,13 +175,13 @@ export default function Chat() {
                 }
               }}
               placeholder="Type a question…"
-              className="max-h-28 flex-1 resize-none rounded-lg border border-line-strong bg-surface px-3 py-2 text-base sm:text-sm text-ink placeholder:text-faint focus:border-gold/60 focus:outline-none"
+              className="max-h-28 flex-1 resize-none rounded-lg border border-line-strong bg-surface px-3 py-2 text-base sm:text-sm text-ink placeholder:text-faint focus:border-accent/60 focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-canvas transition-opacity duration-200 hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-40"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-canvas transition-opacity duration-200 hover:bg-accent-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-40"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13" />
