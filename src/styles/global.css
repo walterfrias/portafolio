@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Palette: Hammershøi. Near-colourless greys; hierarchy comes from value,
-   not hue. Accent is a blue-grey, secondary a muted violet for skills. */
+/* Palette: Signac (Notre-Dame-de-la-Garde, 1905-06). Separate, unmixed hues
+   held together by pale yellow; each section gets its own accent. */
 @theme {
-  --color-canvas: #E3E5E1;
-  --color-surface: #EEF0EC;
-  --color-line: #CDD2CE;
-  --color-line-strong: #A3ACAA;
-  --color-faint: #5B6564;
-  --color-muted: #505A59;
-  --color-ink-soft: #374142;
-  --color-ink: #20282B;
-  --color-accent: #33505A;
-  --color-accent-light: #4F6E78;
-  --color-secondary: #554A5C;
+  --color-canvas: #FDF5D3;
+  --color-surface: #FFFBE8;
+  --color-line: #F0E3AE;
+  --color-line-strong: #CDBB80;
+  --color-faint: #6E6542;
+  --color-muted: #5E5638;
+  --color-ink-soft: #443E2E;
+  --color-ink: #2B2233;
+  --color-accent: #8A437D;
+  --color-accent-light: #9F5691;
+  --color-secondary: #1F6590;
 
   /* Newsreader for name and headings, Hanken Grotesk for everything else. */
   --font-display: "Newsreader", Georgia, serif;
@@ -21,18 +21,18 @@
 }
 
 :root {
-  --field: #AEB8B8;
+  --field: #1C6A74;
   color-scheme: light;
 }
 
-/* Sidebar colour field: same roles, tuned for the darker grey. */
+/* Sidebar colour field: same roles, light text on deep teal. */
 .field {
   --color-canvas: var(--field);
-  --color-line-strong: #7C8989;
-  --color-muted: #38444A;
-  --color-ink-soft: #2E393C;
-  --color-ink: #1A2123;
-  --color-accent: #213B45;
+  --color-line-strong: #5FA5A6;
+  --color-muted: #CDE8E3;
+  --color-ink-soft: #DDF0EA;
+  --color-ink: #FFFBE8;
+  --color-accent: #FBE183;
   background-color: var(--field);
   color: var(--color-ink);
 }
@@ -53,35 +53,43 @@
 }
 
 ::selection {
-  background: rgb(51 80 90 / 0.25);
+  background: rgb(244 196 15 / 0.45);
   color: var(--color-ink);
 }
 
-/* Grey chip for floating controls: same tone as the sidebar. */
+/* One hue per section, as in the painting. */
+#about { --color-accent: #8A437D; }
+#projects { --color-accent: #1F6590; }
+#skills { --color-accent: #1D6F5C; }
+#contact { --color-accent: #9B3045; }
+
+/* Violet chip for floating controls: same violet as the About heading. */
 .field-chip {
-  --color-accent: #213B45;
-  background-color: var(--field);
+  --color-accent: #FBE183;
+  --color-ink: #FFFBE8;
+  background-color: #8A437D;
   color: var(--color-ink);
 }
 
-/* Window light: on a light field the halo is white and the text darkens.
+/* The chip sits on the pale canvas, where a yellow focus ring would vanish. */
+.field-chip:focus-visible {
+  --tw-ring-color: var(--field);
+}
+
+/* Harbour light: on the teal field the text warms to yellow with a soft halo.
    Runs through the nav links and ends on the chat button. */
 @keyframes window-light {
   0%, 88%, 100% {
     color: inherit;
     text-shadow: none;
   }
-  42% {
+  42%, 70% {
     color: var(--color-accent);
-    text-shadow: 0 0 5px #fff, 0 0 12px #fff, 0 0 24px rgb(255 255 255 / 0.9), 0 0 44px rgb(255 255 255 / 0.7);
+    text-shadow: 0 0 10px rgb(251 225 131 / 0.35);
   }
   56% {
     color: var(--color-ink);
-    text-shadow: 0 0 6px #fff, 0 0 14px #fff, 0 0 28px #fff, 0 0 52px rgb(255 255 255 / 0.85);
-  }
-  70% {
-    color: var(--color-accent);
-    text-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 16px rgb(255 255 255 / 0.4);
+    text-shadow: 0 0 8px rgb(251 225 131 / 0.7), 0 0 22px rgb(251 225 131 / 0.45);
   }
 }
 
